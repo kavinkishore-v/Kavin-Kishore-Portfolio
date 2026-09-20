@@ -1,0 +1,152 @@
+/* =========================================================================
+   Enhancement layer — additive only.
+   Nothing in tailwind.css or index.html's structure/content is modified.
+   This file only refines transitions, hovers, focus states and adds a
+   handful of small, purposeful micro-interactions on top of the existing
+   dark developer-portfolio aesthetic.
+   ========================================================================= */
+
+/* Smooth scrolling as a safety net alongside the existing JS smooth-scroll,
+   skipped entirely for users who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Consistent accessible focus ring that matches the sky/cyan accent already
+   used across the design, instead of the browser default outline. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(125, 211, 252, .55);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- Header / nav micro-interactions -------------------------------- */
+
+#header button[data-scroll="home"] span:first-child {
+  transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+}
+#header button[data-scroll="home"]:hover span:first-child {
+  transform: translateY(-1px);
+}
+
+#header a[href*="Resume"],
+#menuBtn {
+  transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .25s ease,
+              background-color .25s ease, box-shadow .25s ease;
+}
+#header a[href*="Resume"]:hover { transform: translateY(-2px); }
+#menuBtn:hover { border-color: rgba(186,230,253,.35); transform: translateY(-1px); }
+#menuBtn:active { transform: translateY(0) scale(.94); }
+#menuIcon { display: inline-block; }
+
+.mobile-nav {
+  position: relative;
+  transition: color .25s ease, padding-left .25s cubic-bezier(.16,1,.3,1),
+              background-color .25s ease;
+  border-radius: 2px;
+}
+.mobile-nav:hover,
+.mobile-nav:focus-visible {
+  color: #fff;
+  padding-left: 1rem;
+  background: rgba(255,255,255,.03);
+}
+
+/* ---- Buttons already using data-scroll (hero CTAs, "view all", etc.) -- */
+
+[data-scroll] { transition-timing-function: cubic-bezier(.16,1,.3,1); }
+[data-scroll]:active { transform: scale(.97); }
+
+/* ---- Skill cards: soften the existing lift, add a gentle shadow ------ */
+
+#skills .glass {
+  transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .35s ease,
+              box-shadow .35s ease;
+}
+#skills .glass:hover {
+  box-shadow: 0 18px 40px rgba(0,0,0,.28);
+}
+
+/* ---- Project cards: keep the existing lift, add border/shadow depth -- */
+
+#projects article {
+  transition: transform .4s cubic-bezier(.16,1,.3,1), border-color .4s ease,
+              box-shadow .4s ease;
+}
+#projects article:hover {
+  border-color: rgba(125,211,252,.22);
+  box-shadow: 0 26px 60px rgba(0,0,0,.35);
+}
+#projects a[aria-label] {
+  transition: transform .3s cubic-bezier(.16,1,.3,1), color .25s ease,
+              border-color .25s ease;
+}
+#projects a[aria-label]:hover { transform: translateY(-2px); }
+
+/* ---- Certificate cards: add a small lift to match the other cards ---- */
+
+#certificates [data-cert] {
+  transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .35s ease,
+              box-shadow .35s ease;
+}
+#certificates [data-cert]:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125,211,252,.28);
+  box-shadow: 0 20px 44px rgba(0,0,0,.32);
+}
+
+/* ---- Contact section: gentle icon motion on the existing buttons ----- */
+
+.contact-action { transition-timing-function: cubic-bezier(.16,1,.3,1); }
+.contact-action .contact-icon {
+  transition: transform .3s cubic-bezier(.16,1,.3,1);
+}
+.contact-action:hover .contact-icon { transform: translateY(-2px) scale(1.08); }
+
+/* ---- Credential modal: fade + scale instead of an instant toggle ----- */
+/* .modal-visible is added one animation frame after `hidden` is removed
+   (see the small script addition in script.js) so the transition has a
+   state change to animate from. */
+
+#certModal {
+  transition: opacity .3s ease;
+  opacity: 0;
+}
+#certModal.modal-visible { opacity: 1; }
+
+#certPreview {
+  transition: transform .35s cubic-bezier(.16,1,.3,1), opacity .35s ease;
+  transform: scale(.96);
+  opacity: 0;
+}
+#certModal.modal-visible #certPreview {
+  transform: scale(1);
+  opacity: 1;
+}
+
+#certClose {
+  transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .25s ease,
+              background-color .25s ease;
+}
+#certClose:hover { transform: rotate(90deg); border-color: rgba(255,255,255,.3); }
+
+/* ---- Respect reduced motion for everything added in this file -------- */
+
+@media (prefers-reduced-motion: reduce) {
+  #header button[data-scroll="home"] span:first-child,
+  #header a[href*="Resume"],
+  #menuBtn,
+  .mobile-nav,
+  [data-scroll],
+  #skills .glass,
+  #projects article,
+  #projects a[aria-label],
+  #certificates [data-cert],
+  .contact-action .contact-icon,
+  #certModal,
+  #certPreview,
+  #certClose {
+    transition-duration: .01ms !important;
+  }
+}
